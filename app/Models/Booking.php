@@ -18,7 +18,7 @@ class Booking extends Model
 
     public function service()
     {
-        return $this->belongsTo(Service::class);
+        return $this->belongsToMany(Service::class);
     }
 
     public function status()

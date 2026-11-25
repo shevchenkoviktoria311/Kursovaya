@@ -170,3 +170,24 @@ main {
     border-radius: 15px;
     backdrop-filter: blur(10px);
 }
+
+/* Стили для профиля */
+.avatar-circle {
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+    background-color: #14b8a6; /* Мятный */
+}
+
+.role-badge {
+    background-color: #6b3a7a; /* Фиолетовый */
+    font-size: 0.9rem;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+/* Цвета статусов в админке */
+.status-new { background-color: #3b82f6; color: white; } /* Синий */
+.status-confirmed { background-color: #f59e0b; color: white; } /* Оранжевый */
+.status-done { background-color: #10b981; color: white; } /* Зеленый */
+.status-cancelled { background-color: #ef4444; color: white; } /* Красный */

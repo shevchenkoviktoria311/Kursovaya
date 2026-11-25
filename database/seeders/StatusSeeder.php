@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Seeder; // <-- ВАЖНО: Без этой строки будет ошибка
+use App\Models\Status;
+use Illuminate\Support\Facades\DB; // Если используете DB, оставьте
 
 class StatusSeeder extends Seeder
 {
@@ -13,11 +13,9 @@ class StatusSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('statuses')->insert([
-            ['name' => 'Новая', 'color' => '#3B82F6'],
-            ['name' => 'Подтверждена', 'color' => '#F59E0B'],
-            ['name' => 'Выполнена', 'color' => '#10B981'],
-            ['name' => 'Отменена', 'color' => '#EF4444'],
-        ]);
+        Status::create(['name' => 'Новая']);
+        Status::create(['name' => 'Подтверждена']);
+        Status::create(['name' => 'Выполнена']);
+        Status::create(['name' => 'Отменена']);
     }
 }
