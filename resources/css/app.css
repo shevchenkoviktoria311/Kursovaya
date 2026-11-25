@@ -1,0 +1,172 @@
+/* Подключаем Bootstrap */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* =========================================
+   1. БАЗОВЫЕ СТИЛИ (ВАШ ФОН - БЕЗ ИЗМЕНЕНИЙ)
+   ========================================= */
+body {
+    position: relative;
+    background: url(/resources/image/pexels-autorecords-14268319.jpg) no-repeat center center fixed;
+    background-size: cover;
+    image-rendering: -webkit-optimize-contrast;
+    color: #1F2937;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(172, 109, 239, 0.233);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.wrp {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1; /* Прижимает подвал к низу */
+    padding-top: 20px;
+}
+
+.custom-header {
+    background-color: rgba(111, 210, 175, 0.545); /* Темный, почти непрозрачный */
+    color: white;
+    backdrop-filter: blur(5px); /* Легкое размытие фона */
+}
+
+.custom-nav {
+    background-color:rgba(111, 210, 175, 0.266);
+    backdrop-filter: blur(5px);
+}
+
+/* =========================================
+   3. КАРТОЧКИ УСЛУГ (Эффект стекла)
+   ========================================= */
+.service-card {
+    background-color: rgba(255, 255, 255, 0.423); /* Полупрозрачный белый */
+    backdrop-filter: blur(10px); /* Размытие заднего фона сквозь карточку */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(67, 213, 196, 0.2) !important; /* Мятная тень */
+    border-color: #30e7d1;
+}
+
+.service-img {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Мятный акцент для цены */
+.service-price {
+    color: #0d9488; /* Темно-мятный */
+    font-weight: 700;
+}
+
+/* Основная кнопка */
+.btn-dark {
+    background-color: #14b8a6; /* Мятный */
+    border-color: #14b8a6;
+    color: white;
+    font-weight: 500;
+}
+
+.btn-dark:hover {
+    background-color: #0f766e; /* Темнее при наведении */
+    border-color: #0f766e;
+    color: white;
+}
+
+/* Контурная кнопка */
+.btn-outline-dark {
+    color: #0f766e;
+    border-color: #14b8a6;
+}
+
+.btn-outline-dark:hover {
+    background-color: #14b8a6;
+    color: white;
+}
+
+.auth-link {
+    color: #0d9488;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-link:hover {
+    color: #0f766e;
+    text-decoration: underline;
+}
+
+/* Кнопка на баннере */
+.hero-banner .btn-light {
+    background-color: #14b8a6;
+    color: white;
+    font-weight: bold;
+    border: none;
+}
+
+.hero-banner .btn-light:hover {
+    background-color: #0f766e;
+    color: white;
+}
+
+/* =========================================
+   5. БАННЕР НА ГЛАВНОЙ
+   ========================================= */
+.hero-banner {
+    /* Оставляем темный градиент для читаемости текста */
+    background-image: linear-gradient(rgba(111, 210, 175, 0.545), rgba(44, 27, 49, 0.7)), url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    margin-bottom: 50px;
+    border-radius: 15px;
+}
+
+.custom-footer {
+    background-color: rgba(111, 210, 175, 0.545); /* Темный фон */
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    backdrop-filter: blur(5px);
+    border-top: 3px solid #14b8a6; /* Мятная полоса сверху для акцента */
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 0.25rem rgba(20, 184, 166, 0.25);
+}
+
+.category-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff; /* Белый текст на фоне картинки */
+    border-left: 5px solid #14b8a6; /* Мятная полоска */
+    padding-left: 15px;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5); /* Тень для читаемости */
+}
+
+.booking-card, .contact-card, .auth-card {
+    background-color: rgba(255, 255, 255, 0.423);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
