@@ -2,28 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Booking;
-use App\Models\Status;
 use Illuminate\Http\Request;
+use App\Models\Booking;
+use App\Models\Service;      // ← ЭТОЙ СТРОКИ НЕ ХВАТАЕТ
+use App\Models\Status;
+use App\Models\User;
+use App\Models\Review;
+use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
-    // Главная страница админки (дашборд)
+    // Главная страница админки
     public function index()
     {
-        $totalBookings = Booking::count();
-        $newBookings = Booking::whereHas('status', function($q) {
-            $q->where('name', 'Новая');
-        })->count();
-        
-        return view('admin.dashboard', compact('totalBookings', 'newBookings'));
+        $stats = [
+            'total_bookings' => Booking::count(),
+            'new_bookings' => Booking::where('status_id', Status::where('name', 'Новая')->value('id'))->count(),
+            'completed_bookings' => Booking::where('status_id', Status::where('name', 'Выполнена')->value('id'))->count(),
+            'total_services' => Service::count(),
+        ];
+    
+        return view('admin.dashboard', compact('stats'));
     }
 
     // Список всех заявок с фильтрацией
     public function bookings(Request $request)
     {
         // ВАЖНО: используем with(['services', ...]) так как теперь услуг несколько
-        $query = Booking::with(['services', 'status', 'user'])->latest();
+        $query = Booking::with(['service', 'status', 'user'])->latest();
 
         // Фильтр по статусу
         if ($request->filled('status_id')) {
@@ -56,4 +63,112 @@ class AdminController extends Controller
 
         return back()->with('success', 'Статус заявки обновлен!');
     }
+
+    public function reviews()
+{
+    $reviews = Review::with(['user', 'service'])
+        ->latest()
+        ->paginate(15);
+
+    return view('admin.reviews', compact('reviews'));
+}
+
+public function approveReview(Review $review)
+{
+    $review->update(['is_approved' => true]);
+    return back()->with('success', 'Отзыв одобрен');
+}
+
+public function deleteReview(Review $review)
+{
+    $review->delete();
+    return back()->with('success', 'Отзыв удалён');
+}
+
+    // Список услуг
+public function services()
+{
+    $services = Service::with('category')->latest()->paginate(15);
+    $categories = Category::all();
+    return view('admin.services', compact('services', 'categories'));
+}
+
+// Форма добавления
+public function createService()
+{
+    $categories = Category::all();
+    return view('admin.service-form', compact('categories'));
+}
+
+// Сохранение новой услуги
+public function storeService(Request $request)
+{
+    $validate = $request->validate([
+        'name' => 'required|string|max:255',
+        'category_id' => 'required|exists:categories,id',
+        'description' => 'nullable|string',
+        'price' => 'required|numeric|min:0',
+        'duration' => 'required|integer|min:5|max:480',
+        'image' => 'nullable|image|mimes:jpeg,png,webp|max:2048',
+        'is_active' => 'boolean',
+    ]);
+
+    $data = $validate;
+    $data['is_active'] = $request->has('is_active');
+
+    // Загрузка изображения
+    if ($request->hasFile('image')) {
+        $data['image'] = $request->file('image')->store('services', 'public');
+    }
+
+    Service::create($data);
+
+    return redirect()->route('admin.services')->with('success', 'Услуга добавлена');
+}
+
+// Форма редактирования
+public function editService(Service $service)
+{
+    $categories = Category::all();
+    return view('admin.service-form', compact('service', 'categories'));
+}
+
+// Обновление услуги
+public function updateService(Request $request, Service $service)
+{
+    $validate = $request->validate([
+        'name' => 'required|string|max:255',
+        'category_id' => 'required|exists:categories,id',
+        'description' => 'nullable|string',
+        'price' => 'required|numeric|min:0',
+        'duration' => 'required|integer|min:5|max:480',
+        'image' => 'nullable|image|mimes:jpeg,png,webp|max:2048',
+        'is_active' => 'boolean',
+    ]);
+
+    $data = $validate;
+    $data['is_active'] = $request->has('is_active');
+
+    if ($request->hasFile('image')) {
+        // Удаляем старое изображение, если оно было
+        if ($service->image) {
+            Storage::disk('public')->delete($service->image);
+        }
+        $data['image'] = $request->file('image')->store('services', 'public');
+    }
+
+    $service->update($data);
+
+    return redirect()->route('admin.services')->with('success', 'Услуга обновлена');
+}
+
+// Удаление услуги
+public function deleteService(Service $service)
+{
+    if ($service->image) {
+        Storage::disk('public')->delete($service->image);
+    }
+    $service->delete();
+    return back()->with('success', 'Услуга удалена');
+}
 }

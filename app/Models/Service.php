@@ -8,6 +8,7 @@ class Service extends Model
 {
     protected $fillable = [
         'name',
+        'category_id',
         'description',
         'price',
         'duration',
@@ -20,8 +21,15 @@ class Service extends Model
         'is_active' => 'boolean',
     ];
 
+    // Связь с категорией (одна услуга — одна категория)
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    // Связь с заявками (много-много через booking_service)
     public function bookings()
     {
-        return $this->hasMany(Booking::class);
+        return $this->belongsToMany(Booking::class);
     }
 }

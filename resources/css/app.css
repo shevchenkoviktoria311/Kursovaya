@@ -1,9 +1,17 @@
-/* Подключаем Bootstrap */
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
-/* =========================================
-   1. БАЗОВЫЕ СТИЛИ (ВАШ ФОН - БЕЗ ИЗМЕНЕНИЙ)
-   ========================================= */
+:root {
+    --mint: #14b8a6;
+    --mint-dark: #0f766e;
+    --mint-text: #0d9488;
+    --glass: rgba(255, 255, 255, 0.423);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --header-bg: rgba(111, 210, 175, 0.545);
+    --nav-bg: rgba(111, 210, 175, 0.266);
+    --overlay: rgba(172, 109, 239, 0.233);
+    --purple: #6b3a7a;
+}
+
 body {
     position: relative;
     background: url(/resources/image/pexels-autorecords-14268319.jpg) no-repeat center center fixed;
@@ -18,121 +26,102 @@ body {
 body::before {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(172, 109, 239, 0.233);
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: var(--overlay);
     z-index: -1;
     pointer-events: none;
 }
 
-.wrp {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
+.wrp { display: flex; flex-direction: column; min-height: 100vh; }
 
-main {
-    flex: 1; /* Прижимает подвал к низу */
-    padding-top: 20px;
-}
+main { flex: 1; padding-top: 20px; }
 
-.custom-header {
-    background-color: rgba(111, 210, 175, 0.545); /* Темный, почти непрозрачный */
-    color: white;
-    backdrop-filter: blur(5px); /* Легкое размытие фона */
-}
+.custom-header { background-color: var(--header-bg); color: white; backdrop-filter: blur(5px); }
+.custom-nav { background-color: var(--nav-bg); backdrop-filter: blur(5px); }
 
-.custom-nav {
-    background-color:rgba(111, 210, 175, 0.266);
-    backdrop-filter: blur(5px);
-}
-
-/* =========================================
-   3. КАРТОЧКИ УСЛУГ (Эффект стекла)
-   ========================================= */
-.service-card {
-    background-color: rgba(255, 255, 255, 0.423); /* Полупрозрачный белый */
-    backdrop-filter: blur(10px); /* Размытие заднего фона сквозь карточку */
-    border: 1px solid rgba(255, 255, 255, 0.5);
+/* Стеклянные карточки */
+.service-card, .booking-card, .contact-card, .auth-card, .card {
+    background-color: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
     border-radius: 12px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
     overflow: hidden;
 }
 
-.service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 30px rgba(67, 213, 196, 0.2) !important; /* Мятная тень */
-    border-color: #30e7d1;
+/* Кнопки "Записаться" в карточках услуг — полупрозрачные */
+.service-card .btn-outline-dark,
+.service-card .btn-dark,
+.service-card .btn {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(20, 184, 166, 0.5) !important;
+    color: var(--mint-dark) !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
-.service-img {
-    height: 200px;
-    object-fit: cover;
+.service-card .btn-outline-dark:hover,
+.service-card .btn-dark:hover,
+.service-card .btn:hover {
+    background-color: var(--mint) !important;
+    border-color: var(--mint) !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
 }
 
-/* Мятный акцент для цены */
-.service-price {
-    color: #0d9488; /* Темно-мятный */
-    font-weight: 700;
-}
+.service-img { height: 200px; object-fit: cover; }
+.service-price { color: var(--mint-text); font-weight: 700; }
 
-/* Основная кнопка */
-.btn-dark {
-    background-color: #14b8a6; /* Мятный */
-    border-color: #14b8a6;
+/* Кнопки */
+.btn-dark, .hero-banner .btn-light {
+    background-color: var(--mint);
+    border-color: var(--mint);
     color: white;
     font-weight: 500;
 }
-
-.btn-dark:hover {
-    background-color: #0f766e; /* Темнее при наведении */
-    border-color: #0f766e;
+.btn-dark:hover, .hero-banner .btn-light:hover {
+    background-color: var(--mint-dark);
+    border-color: var(--mint-dark);
     color: white;
 }
 
-/* Контурная кнопка */
-.btn-outline-dark {
-    color: #0f766e;
-    border-color: #14b8a6;
-}
+.btn-outline-dark { color: var(--mint-dark); border-color: var(--mint); }
+.btn-outline-dark:hover { background-color: var(--mint); color: white; }
 
-.btn-outline-dark:hover {
-    background-color: #14b8a6;
-    color: white;
-}
+.auth-link { color: var(--mint-text); text-decoration: none; font-weight: 600; }
+.auth-link:hover { color: var(--mint-dark); text-decoration: underline; }
 
-.auth-link {
-    color: #0d9488;
+/* Кнопка-стрелка назад */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mint-text);
     text-decoration: none;
     font-weight: 600;
+    font-size: 15px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background-color: rgba(20, 184, 166, 0.12);
+    border: 1px solid rgba(20, 184, 166, 0.3);
+    transition: all 0.25s ease;
+    margin-bottom: 20px;
+}
+.btn-back::before { content: "←"; font-size: 18px; line-height: 1; }
+.btn-back:hover {
+    background-color: rgba(20, 184, 166, 0.25);
+    color: var(--mint-dark);
+    transform: translateX(-3px);
+    text-decoration: none;
 }
 
-.auth-link:hover {
-    color: #0f766e;
-    text-decoration: underline;
-}
-
-/* Кнопка на баннере */
-.hero-banner .btn-light {
-    background-color: #14b8a6;
-    color: white;
-    font-weight: bold;
-    border: none;
-}
-
-.hero-banner .btn-light:hover {
-    background-color: #0f766e;
-    color: white;
-}
-
-/* =========================================
-   5. БАННЕР НА ГЛАВНОЙ
-   ========================================= */
+/* Баннер */
 .hero-banner {
-    /* Оставляем темный градиент для читаемости текста */
-    background-image: linear-gradient(rgba(111, 210, 175, 0.545), rgba(44, 27, 49, 0.7)), url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1920&q=80');
+    background-image: linear-gradient(var(--header-bg), rgba(44, 27, 49, 0.7)),
+                      url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1920&q=80');
     background-size: cover;
     background-position: center;
     color: white;
@@ -141,53 +130,150 @@ main {
     border-radius: 15px;
 }
 
+/* Подвал */
 .custom-footer {
-    background-color: rgba(111, 210, 175, 0.545); /* Темный фон */
+    background-color: var(--header-bg);
     color: white;
     padding: 30px 0;
     text-align: center;
     backdrop-filter: blur(5px);
-    border-top: 3px solid #14b8a6; /* Мятная полоса сверху для акцента */
+    border-top: 3px solid var(--mint);
 }
 
+/* Формы */
 .form-control:focus, .form-select:focus {
-    border-color: #14b8a6;
+    border-color: var(--mint);
     box-shadow: 0 0 0 0.25rem rgba(20, 184, 166, 0.25);
 }
 
 .category-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #ffffff; /* Белый текст на фоне картинки */
-    border-left: 5px solid #14b8a6; /* Мятная полоска */
+    color: white;
+    border-left: 5px solid var(--mint);
     padding-left: 15px;
     margin-bottom: 25px;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.5); /* Тень для читаемости */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
 }
 
-.booking-card, .contact-card, .auth-card {
-    background-color: rgba(255, 255, 255, 0.423);
-    border-radius: 15px;
+/* Профиль */
+.avatar-circle { width: 80px; height: 80px; font-size: 2rem; background-color: var(--mint); }
+.role-badge { background-color: var(--purple); font-size: 0.9rem; padding: 5px 15px; border-radius: 20px; }
+
+/* Статусы */
+.status-new, .status-confirmed, .status-done, .status-cancelled { color: white; }
+.status-new { background-color: #3b82f6; }
+.status-confirmed { background-color: #f59e0b; }
+.status-done { background-color: #10b981; }
+.status-cancelled { background-color: #ef4444; }
+
+/* Пагинация */
+.pagination .page-link {
+    color: var(--mint-text);
+    background-color: var(--glass);
+    border: 1px solid rgba(20, 184, 166, 0.3);
+    backdrop-filter: blur(5px);
+}
+.pagination .page-link:hover { color: white; background-color: var(--mint); border-color: var(--mint); }
+.pagination .page-item.active .page-link { color: white; background-color: var(--mint-text); border-color: var(--mint-text); }
+.pagination .page-item.disabled .page-link { color: rgba(15, 118, 110, 0.4); background-color: rgba(255, 255, 255, 0.2); }
+
+/* Таблицы админки */
+.table { color: #1F2937; }
+.table thead.table-light th {
+    background-color: rgba(20, 184, 166, 0.15) !important;
+    color: var(--mint-dark);
+    border-bottom: 2px solid var(--mint);
+}
+
+/* Алерты */
+.alert-success { background-color: rgba(16, 185, 129, 0.15); border-color: #10b981; color: var(--mint-dark); backdrop-filter: blur(5px); }
+.alert-danger { background-color: rgba(239, 68, 68, 0.15); border-color: #ef4444; color: #991b1b; backdrop-filter: blur(5px); }
+
+/* Главная страница — дополнительные стили */
+.hero-banner .btn-outline-light {
+    background-color: transparent;
+    border-color: white;
+    color: white;
+}
+.hero-banner .btn-outline-light:hover {
+    background-color: white;
+    color: var(--mint-dark);
+}
+
+/* Карточки преимуществ — hover эффект */
+.card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+/* Общий класс для блоков с текстом на фоне */
+.text-overlay {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Заголовки на фоне — белый текст с тенью (без подложки) */
+h1.fw-bold,
+.display-3,
+.display-4 {
+    color: white;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Обычные заголовки на страницах с фоном */
+.container h2,
+.container h3,
+.container h4 {
+    color: #1F2937;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Параграфы и списки — читаемые на любом фоне */
+.container p,
+.container li,
+.container small,
+.container .text-muted {
+    color: #1F2937;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Карточки с информацией (контакты, о нас) — всегда с подложкой */
+.contact-card,
+.auth-card,
+.booking-card {
+    background-color: rgba(255, 255, 255, 0.88) !important;
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
-/* Стили для профиля */
-.avatar-circle {
-    width: 80px;
-    height: 80px;
-    font-size: 2rem;
-    background-color: #14b8a6; /* Мятный */
+/* Текст внутри таких карточек — без тени, чёткий */
+.contact-card *,
+.auth-card *,
+.booking-card * {
+    text-shadow: none !important;
 }
 
-.role-badge {
-    background-color: #6b3a7a; /* Фиолетовый */
-    font-size: 0.9rem;
-    padding: 5px 15px;
-    border-radius: 20px;
+/* Стеклянные карточки услуг — оставляем как есть */
+.service-card {
+    background-color: rgba(255, 255, 255, 0.423);
 }
 
-/* Цвета статусов в админке */
-.status-new { background-color: #3b82f6; color: white; } /* Синий */
-.status-confirmed { background-color: #f59e0b; color: white; } /* Оранжевый */
-.status-done { background-color: #10b981; color: white; } /* Зеленый */
-.status-cancelled { background-color: #ef4444; color: white; } /* Красный */
+/* Админка — белый фон карточек, текст читаемый */
+.admin-dashboard .card {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.admin-dashboard .card * {
+    text-shadow: none !important;
+}
+
+/* Кнопка "Узнать больше" — видна на любом фоне */
+.btn-dark {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}

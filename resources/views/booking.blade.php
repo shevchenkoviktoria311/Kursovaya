@@ -2,6 +2,7 @@
 
 @section('content')
 <div class="container py-5">
+    @include('partials.back')
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-6">
             
@@ -44,20 +45,27 @@
                         </div>
 
                         <!-- Выбор услуги (динамический список из базы) -->
+                        
                         <div class="mb-3">
-    <label class="form-label fw-bold">Выберите услуги (можно несколько)</label>
-    <div class="row">
-        @foreach($services as $service)
-            <div class="col-md-6 mb-2">
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" name="services[]" value="{{ $service->id }}" id="service{{ $service->id }}">
-                    <label class="form-check-label" for="service{{ $service->id }}">
-                        {{ $service->name }} <strong>({{ $service->price }} ₽)</strong>
-                    </label>
-                </div>
-            </div>
-        @endforeach
-    </div>
+    <label class="form-label fw-bold">Выберите услуги *</label>
+    
+    @foreach($services as $service)
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" 
+                   name="service_id[]" 
+                   value="{{ $service->id }}" 
+                   id="service-{{ $service->id }}"
+                   {{ in_array($service->id, old('service_id', [])) ? 'checked' : '' }}>
+            <label class="form-check-label" for="service-{{ $service->id }}">
+                <strong>{{ $service->name }}</strong> 
+                <span class="text-muted">— {{ $service->price }} ₽ ({{ $service->duration }} мин)</span>
+            </label>
+        </div>
+    @endforeach
+    
+    @error('service_id')
+        <div class="text-danger mt-2">{{ $message }}</div>
+    @enderror
 </div>
 
                         <!-- Дата и время -->

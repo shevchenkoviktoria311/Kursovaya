@@ -6,6 +6,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Models\Booking;
+use App\Models\Service;
+use App\Models\Status;
+use App\Models\Review;
 
 class AuthController extends Controller
 {
@@ -31,7 +35,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect('/profile')->with('success', 'Регистрация прошла успешно');
+        return redirect()->route('profile')->with('success', 'Регистрация прошла успешно');
     }
 
     public function showLogin()
@@ -48,7 +52,13 @@ class AuthController extends Controller
 
         if (Auth::attempt($validate)) {
             $request->session()->regenerate();
-            return redirect('/profile')->with('success', 'Добро пожаловать!');
+
+            // Редирект по роли
+            if (Auth::user()->role === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
+
+            return redirect()->route('profile')->with('success', 'Добро пожаловать!');
         }
 
         return back()->with('error', 'Неверный email или пароль');
@@ -60,6 +70,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect()->route('home');
     }
 }

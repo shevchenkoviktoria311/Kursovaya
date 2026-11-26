@@ -19,38 +19,36 @@ class BookingController extends Controller
 
     // Обработка отправки формы (гость или клиент)
     public function store(Request $request)
-    {
-        $validate = $request->validate([
-            'client_name' => 'required|string|max:100',
-            'client_phone' => 'required|string|max:20',
-            'client_email' => 'nullable|email',
-            'services' => 'required|array', // Теперь это массив
-            'services.*' => 'exists:services,id',
-            'booking_date' => 'required|date|after_or_equal:today',
-            'booking_time' => 'required',
-            'comment' => 'nullable|string|max:500',
-        ]);
-        
-        $newStatus = Status::where('name', 'Новая')->first();
-        $statusId = $newStatus ? $newStatus->id : 1;
-        
-        // Создаем заявку (без service_id, так как услуг теперь много)
-        $booking = Booking::create([
-            'user_id' => Auth::id(),
-            'client_name' => $validate['client_name'],
-            'client_phone' => $validate['client_phone'],
-            'client_email' => $validate['client_email'] ?? null,
-            'booking_date' => $validate['booking_date'],
-            'booking_time' => $validate['booking_time'],
-            'comment' => $validate['comment'] ?? null,
-            'status_id' => $statusId,
-        ]);
-        
-        // Привязываем выбранные услуги к заявке
-        $booking->services()->attach($validate['services']);
-        
-        return back()->with('success', 'Заявка успешно создана!');
-    }
+{
+    $validate = $request->validate([
+        'client_name' => 'required|string|max:100',
+        'client_phone' => 'required|string|max:20',
+        'client_email' => 'nullable|email',
+        'service_id' => 'required|array|min:1',
+        'service_id.*' => 'exists:services,id',
+        'booking_date' => 'required|date|after_or_equal:today',
+        'booking_time' => 'required',
+        'comment' => 'nullable|string|max:500',
+    ]);
+
+    $newStatus = Status::where('name', 'Новая')->first();
+
+    $booking = Booking::create([
+        'user_id' => Auth::id(),
+        'client_name' => $validate['client_name'],
+        'client_phone' => $validate['client_phone'],
+        'client_email' => $validate['client_email'] ?? null,
+        'booking_date' => $validate['booking_date'],
+        'booking_time' => $validate['booking_time'],
+        'comment' => $validate['comment'] ?? null,
+        'status_id' => $newStatus->id,
+    ]);
+
+    // Привязываем выбранные услуги к заявке
+    $booking->service()->attach($validate['service_id']);
+
+    return back()->with('success', 'Заявка отправлена. Мы свяжемся с вами для подтверждения.');
+}
 
     // Список заявок в админке
     public function index(Request $request)

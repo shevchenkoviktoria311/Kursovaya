@@ -2,6 +2,7 @@
 
 @section('content')
 <div class="container py-5">
+    @include('partials.back')
     <h1 class="mb-4">Управление заявками</h1>
 
     <!-- Блок фильтров -->
@@ -41,7 +42,7 @@
                     <tr>
                         <th>ID</th>
                         <th>Клиент</th>
-                        <th>Услуга</th>
+                        <th>Услуги</th>
                         <th>Дата/Время</th>
                         <th>Статус</th>
                         <th>Действие</th>
@@ -56,16 +57,15 @@
                                 <small class="text-muted">{{ $booking->client_phone }}</small>
                             </td>
                             <td>
-                                @foreach($booking->services as $service)
-                                <span class="badge bg-light text-dark border">{{ $service->name }}</span>
+                                @foreach($booking->service as $service)
+                                    <span class="badge bg-light text-dark border d-block mb-1">{{ $service->name }}</span>
                                 @endforeach
                             </td>
                             <td>
                                 {{ \Carbon\Carbon::parse($booking->booking_date)->format('d.m.Y') }}<br>
-                                <small class="text-muted">{{ \Carbon\Carbon::parse($booking->booking_time)->format('H:i') }}</small>
+                                <small class="text-muted">{{ $booking->booking_time }}</small>
                             </td>
                             <td>
-                                <!-- Цветная подсветка статуса через классы CSS -->
                                 @php
                                     $statusClass = match($booking->status->name ?? '') {
                                         'Новая' => 'status-new',
