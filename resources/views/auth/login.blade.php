@@ -15,8 +15,9 @@
                         
                         <!-- Email -->
                         <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                            <label class="form-label">Логин</label>
+                            <input type="text" name="username" placeholder="Введите логин" class="form-control" value="{{ old('username') }}" required>
+                            @error('username')<div class="text-danger small">{{ $message }}</div>@enderror
                         </div>
 
                         <!-- Пароль -->

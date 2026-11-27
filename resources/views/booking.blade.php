@@ -28,20 +28,20 @@
 
                         <!-- Имя -->
                         <div class="mb-3">
-                            <label for="name" class="form-label">Ваше имя</label>
-                            <input type="text" class="form-control" id="name" name="client_name" value="{{ old('client_name') }}" placeholder="Иван Иванов" required>
+                            <label for="name" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="name" name="client_name" value="{{ old('client_name') }}" placeholder="Введите имя" required>
                         </div>
 
                         <!-- Телефон -->
                         <div class="mb-3">
-                            <label for="phone" class="form-label">Контактный телефон</label>
-                            <input type="tel" class="form-control" id="phone" name="client_phone" value="{{ old('client_phone') }}" placeholder="+7 (999) 123-45-67" required>
+                            <label for="phone" class="form-label">Номер телефона</label>
+                            <input type="tel" class="form-control" id="phone" name="client_phone" value="{{ old('client_phone') }}" placeholder="Введите номер телефона" required>
                         </div>
 
                         <!-- Email (необязательное поле, но в контроллере оно есть) -->
                         <div class="mb-3">
                             <label for="email" class="form-label">Email (необязательно)</label>
-                            <input type="email" class="form-control" id="email" name="client_email" value="{{ old('client_email') }}" placeholder="name@example.com">
+                            <input type="email" class="form-control" id="email" name="client_email" value="{{ old('client_email') }}" placeholder="Введите email">
                         </div>
 
                         <!-- Выбор услуги (динамический список из базы) -->

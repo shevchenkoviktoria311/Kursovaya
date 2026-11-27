@@ -277,3 +277,13 @@ h1.fw-bold,
 .btn-dark {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
+
+/* Аватар — картинка в круге */
+img.avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--mint);
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+}

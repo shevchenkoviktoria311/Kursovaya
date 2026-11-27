@@ -15,20 +15,27 @@
                         
                         <!-- Имя -->
                         <div class="mb-3">
-                            <label for="name" class="form-label">Ваше имя</label>
-                            <input type="text" class="form-control" id="name" name="name" placeholder="Иван Иванов" required>
+                            <label for="name" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Введите имя" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Логин</label>
+                            <input type="text" name="username" placeholder="Введите логин" class="form-control" value="{{ old('username') }}" required>
+                            <small class="text-muted">Только латинские буквы и цифры</small>
+                            @error('username')<div class="text-danger small">{{ $message }}</div>@enderror
                         </div>
 
                         <!-- Email -->
                         <div class="mb-3">
                             <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Введите email" required>
                         </div>
 
                         <!-- Пароль -->
                         <div class="mb-3">
                             <label for="password" class="form-label">Пароль</label>
-                            <input type="password" class="form-control" id="password" name="password" placeholder="Придумайте пароль" required>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Введите пароль" required>
                         </div>
 
                         <!-- Подтверждение пароля -->

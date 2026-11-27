@@ -1,24 +1,59 @@
 @extends('layout.layout')
 
+@section('title', 'Личный кабинет')
+
 @section('content')
 <div class="container py-5">
     @include('partials.back')
+
     <div class="row">
         <!-- Левая колонка: Информация о пользователе -->
         <div class="col-md-4 mb-4">
             <div class="card shadow-sm border-0 text-center p-4 profile-card">
                 <div class="mb-3">
-                    <div class="rounded-circle avatar-circle text-white d-inline-flex align-items-center justify-content-center">
-                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
-                    </div>
+                    @if(Auth::user()->avatar)
+                        <img src="{{ asset('storage/' . Auth::user()->avatar) }}"
+                             alt="{{ Auth::user()->name }}"
+                             class="avatar-circle">
+                    @else
+                        <div class="avatar-circle text-white d-inline-flex align-items-center justify-content-center">
+                            {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                        </div>
+                    @endif
                 </div>
+
                 <h4>{{ Auth::user()->name }}</h4>
-                <p class="text-muted">{{ Auth::user()->email }}</p>
-                
+                <p class="text-muted mb-1">{{ Auth::user()->email }}</p>
+                @if(Auth::user()->username)
+                    <p class="text-muted small mb-3">{{ Auth::user()->username }}</p>
+                @endif
+
                 <span class="badge role-badge mb-3">
                     {{ auth()->user()->role === 'admin' ? 'Администратор' : 'Клиент' }}
                 </span>
-                
+
+                @if(session('success'))
+                    <div class="alert alert-success py-2 small">{{ session('success') }}</div>
+                @endif
+
+                <!-- Загрузка аватара -->
+                <form action="{{ route('profile.avatar') }}" method="POST" enctype="multipart/form-data" class="mb-2">
+                    @csrf
+                    <label class="btn btn-outline-dark btn-sm w-100">
+                        📷 Загрузить фото
+                        <input type="file" name="avatar" accept="image/*" style="display:none"
+                               onchange="this.form.submit()">
+                    </label>
+                </form>
+
+                @if(Auth::user()->avatar)
+                    <form action="{{ route('profile.avatar.delete') }}" method="POST" class="mb-2">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-outline-danger btn-sm w-100">Удалить фото</button>
+                    </form>
+                @endif
+
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-outline-danger w-100">Выйти</button>
@@ -29,36 +64,36 @@
         <!-- Правая колонка: Заявки -->
         <div class="col-md-8">
             <div class="card shadow-sm border-0">
-                <div class="card-header bg-white border-0 pt-4 pb-0">
+                <div class="card-header bg-transparent border-0 pt-4 pb-0">
                     <h3 class="mb-0">Мои заявки</h3>
                 </div>
                 <div class="card-body">
                     @forelse($bookings as $booking)
-    <div class="card mb-3 border">
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start mb-2">
-                <div>
-                    @foreach($booking->service as $service)
-                        <h5 class="mb-1">{{ $service->name }}</h5>
-                    @endforeach
-                </div>
-                <span class="badge bg-secondary ms-2">{{ $booking->status->name ?? 'Статус неизвестен' }}</span>
-            </div>
-            <p class="text-muted mb-2">
-                📅 {{ \Carbon\Carbon::parse($booking->booking_date)->format('d.m.Y') }} 
-                в {{ $booking->booking_time }}
-            </p>
-            @if($booking->comment)
-                <p class="small text-muted mb-0">Комментарий: {{ $booking->comment }}</p>
-            @endif
-        </div>
-    </div>
-@empty
-    <div class="text-center py-5">
-        <p class="text-muted mb-3">У вас пока нет заявок</p>
-        <a href="{{ route('booking') }}" class="btn btn-dark">Оставить заявку</a>
-    </div>
-@endforelse
+                        <div class="card mb-3 border">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        @foreach($booking->service as $service)
+                                            <h5 class="mb-1">{{ $service->name }}</h5>
+                                        @endforeach
+                                    </div>
+                                    <span class="badge bg-secondary ms-2">{{ $booking->status->name ?? 'Статус неизвестен' }}</span>
+                                </div>
+                                <p class="text-muted mb-2">
+                                    {{ \Carbon\Carbon::parse($booking->booking_date)->format('d.m.Y') }}
+                                    в {{ $booking->booking_time }}
+                                </p>
+                                @if($booking->comment)
+                                    <p class="small text-muted mb-0">Комментарий: {{ $booking->comment }}</p>
+                                @endif
+                            </div>
+                        </div>
+                    @empty
+                        <div class="text-center py-5">
+                            <p class="text-muted mb-3">У вас пока нет заявок</p>
+                            <a href="{{ route('booking') }}" class="btn btn-dark">Оставить заявку</a>
+                        </div>
+                    @endforelse
                 </div>
             </div>
         </div>
