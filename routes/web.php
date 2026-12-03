@@ -8,7 +8,14 @@ use App\Http\Controllers\AdminController;
 // ==================== ПУБЛИЧНЫЕ МАРШРУТЫ ====================
 
 Route::get('/', function () { return view('home'); })->name('home');
-Route::get('/services', function () { return view('services'); })->name('services');
+
+Route::get('/services', function () {
+    $categories = \App\Models\Category::with(['services' => function ($q) {
+        $q->where('is_active', true)->orderBy('price');
+    }])->orderBy('name')->get();
+    return view('services', compact('categories'));
+})->name('services');
+
 Route::get('/promotions', function () { return view('promotions'); })->name('promotions');
 Route::get('/contacts', function () { return view('contacts'); })->name('contacts');
 Route::get('/about', function () { return view('about'); })->name('about');

@@ -11,11 +11,12 @@ use Illuminate\Support\Facades\Auth;
 class BookingController extends Controller
 {
     // Показ формы заявки
-    public function create()
-    {
-        $services = Service::where('is_active', true)->get();
-        return view('booking', compact('services'));
-    }
+    public function create(Request $request)
+{
+    $services = Service::where('is_active', true)->get();
+    $selectedServiceId = $request->query('service_id');
+    return view('booking', compact('services', 'selectedServiceId'));
+}
 
     // Обработка отправки формы (гость или клиент)
     public function store(Request $request)

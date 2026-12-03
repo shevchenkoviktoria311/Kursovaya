@@ -14,9 +14,11 @@
                     @if(Auth::user()->avatar)
                         <img src="{{ asset('storage/' . Auth::user()->avatar) }}"
                              alt="{{ Auth::user()->name }}"
-                             class="avatar-circle">
+                             class="rounded-circle shadow-sm"
+                             style="width: 100px; height: 100px; object-fit: cover;">
                     @else
-                        <div class="avatar-circle text-white d-inline-flex align-items-center justify-content-center">
+                        <div class="rounded-circle bg-dark text-white d-inline-flex align-items-center justify-content-center shadow-sm"
+                             style="width: 100px; height: 100px; font-size: 2.5rem; font-weight: bold;">
                             {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                         </div>
                     @endif
@@ -28,7 +30,7 @@
                     <p class="text-muted small mb-3">{{ Auth::user()->username }}</p>
                 @endif
 
-                <span class="badge role-badge mb-3">
+                <span class="badge badge-turquoise mb-3 px-3 py-2">
                     {{ auth()->user()->role === 'admin' ? 'Администратор' : 'Клиент' }}
                 </span>
 
@@ -77,7 +79,17 @@
                                             <h5 class="mb-1">{{ $service->name }}</h5>
                                         @endforeach
                                     </div>
-                                    <span class="badge bg-secondary ms-2">{{ $booking->status->name ?? 'Статус неизвестен' }}</span>
+                                    @php
+                                        $statusColors = [
+                                            'Новая' => 'bg-info',
+                                            'Подтверждена' => 'bg-success',
+                                            'В работе' => 'bg-warning text-dark',
+                                            'Выполнена' => 'bg-success',
+                                            'Отменена' => 'bg-danger',
+                                        ];
+                                        $color = $statusColors[$booking->status->name] ?? 'bg-secondary';
+                                    @endphp
+                                    <span class="badge {{ $color }} ms-2">{{ $booking->status->name ?? 'Статус неизвестен' }}</span>
                                 </div>
                                 <p class="text-muted mb-2">
                                     {{ \Carbon\Carbon::parse($booking->booking_date)->format('d.m.Y') }}

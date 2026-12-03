@@ -51,11 +51,11 @@
     
     @foreach($services as $service)
         <div class="form-check mb-2">
-            <input class="form-check-input" type="checkbox" 
-                   name="service_id[]" 
-                   value="{{ $service->id }}" 
-                   id="service-{{ $service->id }}"
-                   {{ in_array($service->id, old('service_id', [])) ? 'checked' : '' }}>
+           <input class="form-check-input" type="checkbox"
+       name="service_id[]"
+       value="{{ $service->id }}"
+       id="service-{{ $service->id }}"
+       {{ in_array($service->id, old('service_id', $selectedServiceId ? [$selectedServiceId] : [])) ? 'checked' : '' }}>
             <label class="form-check-label" for="service-{{ $service->id }}">
                 <strong>{{ $service->name }}</strong> 
                 <span class="text-muted">— {{ $service->price }} ₽ ({{ $service->duration }} мин)</span>

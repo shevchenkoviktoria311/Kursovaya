@@ -66,10 +66,11 @@
                 </div>
 
                 <div class="form-check mb-4">
-                    <input class="form-check-input" type="checkbox" name="is_active" id="is_active"
-                           {{ old('is_active', $service->is_active ?? true) ? 'checked' : '' }}>
-                    <label class="form-check-label" for="is_active">Услуга активна (показывать в каталоге)</label>
-                </div>
+    <input type="hidden" name="is_active" value="0">
+    <input class="form-check-input" type="checkbox" name="is_active" id="is_active" value="1"
+           {{ old('is_active', $service->is_active ?? true) ? 'checked' : '' }}>
+    <label class="form-check-label" for="is_active">Услуга активна (показывать в каталоге)</label>
+</div>
 
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-dark">Сохранить</button>

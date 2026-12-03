@@ -10,7 +10,7 @@
                     <h2 class="text-center mb-4">Вход в систему</h2>
                     <p class="text-center text-muted mb-4">Введите свои данные для входа</p>
 
-                    <form action="#" method="POST">
+                    <form action="{{ route('login.store') }}" method="POST">
                         @csrf
                         
                         <!-- Email -->
@@ -37,6 +37,13 @@
                     </div>
 
                 </div>
+
+                <div class="mb-3">
+    <label for="password" class="form-label">Пароль</label>
+    <input type="password" class="form-control" id="password" name="password" placeholder="Введите пароль" required>
+    @error('password')<div class="text-danger small">{{ $message }}</div>@enderror
+</div>
+
             </div>
         </div>
     </div>

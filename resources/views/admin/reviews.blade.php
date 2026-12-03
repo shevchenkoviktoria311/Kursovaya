@@ -3,12 +3,59 @@
 @section('title', 'Модерация отзывов')
 
 @section('content')
-<div class="container py-5">
+
+<style>
+    .admin-reviews h1 {
+        color: #fff !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8) !important;
+        font-weight: 800 !important;
+    }
+    .admin-reviews .btn-back {
+        background-color: #fff !important;
+        color: var(--mint-dark) !important;
+        border: 2px solid var(--mint) !important;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .admin-reviews .btn-back:hover {
+        background-color: var(--mint) !important;
+        color: #fff !important;
+    }
+    .admin-reviews .btn-success {
+        background-color: #fff !important;
+        color: var(--mint-dark) !important;
+        border: 2px solid var(--mint) !important;
+        font-weight: 700;
+    }
+    .admin-reviews .btn-success:hover {
+        background-color: var(--mint) !important;
+        color: #fff !important;
+    }
+    .admin-reviews .btn-danger {
+        background-color: #fff !important;
+        color: #dc3545 !important;
+        border: 2px solid #dc3545 !important;
+        font-weight: 700;
+    }
+    .admin-reviews .btn-danger:hover {
+        background-color: #dc3545 !important;
+        color: #fff !important;
+    }
+    .admin-reviews .alert-success {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        border: 2px solid var(--mint) !important;
+        color: var(--mint-dark) !important;
+        font-weight: 600;
+    }
+    .admin-reviews .table {
+        background-color: rgba(255, 255, 255, 0.92) !important;
+        border-radius: 12px;
+    }
+</style>
+
+<div class="container py-5 admin-reviews">
     @include('partials.back')
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="fw-bold">Модерация отзывов</h1>
-        <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">← В админку</a>
-    </div>
+    <h1 class="fw-bold mb-4">Модерация отзывов</h1>
 
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>

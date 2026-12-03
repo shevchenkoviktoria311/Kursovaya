@@ -1,68 +1,64 @@
 @extends('layout.layout')
 
-@section('title', 'Админ-панель')
+@section('title', 'Панель Администратора')
 
 @section('content')
-<div class="container py-5 admin-dashboard">
-    <h1 class="fw-bold mb-4">Админ-панель</h1>
+<div class="container py-5">
+
+    <h1 class="text-center fw-bold mb-5 section-title-light">Панель Администратора</h1>
 
     <!-- Статистика -->
-    <div class="row mb-4">
+    <div class="row g-4 mb-5">
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 text-center p-4">
-                <h3 class="stat-number total mb-0">{{ $stats['total_bookings'] }}</h3>
-                <small class="text-muted">Всего заявок</small>
+            <div class="card text-center p-4 h-100">
+                <h2 class="fw-bold mb-1">{{ $stats['total_bookings'] }}</h2>
+                <p class="text-muted mb-0">Всего заявок</p>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 text-center p-4">
-                <h3 class="stat-number new mb-0">{{ $stats['new_bookings'] }}</h3>
-                <small class="text-muted">Новых</small>
+            <div class="card text-center p-4 h-100">
+                <h2 class="fw-bold mb-1">{{ $stats['new_bookings'] }}</h2>
+                <p class="text-muted mb-0">Новых</p>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 text-center p-4">
-                <h3 class="stat-number completed mb-0">{{ $stats['completed_bookings'] }}</h3>
-                <small class="text-muted">Выполнено</small>
+            <div class="card text-center p-4 h-100">
+                <h2 class="fw-bold mb-1">{{ $stats['completed_bookings'] }}</h2>
+                <p class="text-muted mb-0">Выполнено</p>
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 text-center p-4">
-                <h3 class="stat-number services mb-0">{{ $stats['total_services'] }}</h3>
-                <small class="text-muted">Услуг</small>
+            <div class="card text-center p-4 h-100">
+                <h2 class="fw-bold mb-1">{{ $stats['total_services'] }}</h2>
+                <p class="text-muted mb-0">Услуг</p>
             </div>
         </div>
     </div>
 
-    <!-- Быстрые действия -->
-    <div class="row">
-        <div class="col-md-4 mb-3">
-            <div class="card shadow-sm border-0">
-                <div class="card-body text-center">
-                    <h5>Заявки</h5>
-                    <p class="text-muted small">Просмотр и управление заявками</p>
-                    <a href="{{ route('admin.bookings') }}" class="btn btn-primary w-100">Открыть</a>
-                </div>
+    <!-- Разделы -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card p-4 h-100 text-center">
+                <h4 class="fw-bold">Заявки</h4>
+                <p class="text-muted">Просмотр и управление заявками</p>
+                <a href="{{ route('admin.bookings') }}" class="btn btn-dark mt-auto">Открыть</a>
             </div>
         </div>
-        <div class="col-md-4 mb-3">
-            <div class="card shadow-sm border-0">
-                <div class="card-body text-center">
-                    <h5>Услуги</h5>
-                    <p class="text-muted small">Управление каталогом услуг</p>
-                    <a href="{{ route('admin.services') }}" class="btn btn-primary w-100">Открыть</a>
-                </div>
+        <div class="col-md-4">
+            <div class="card p-4 h-100 text-center">
+                <h4 class="fw-bold">Услуги</h4>
+                <p class="text-muted">Управление каталогом услуг</p>
+                <a href="{{ route('admin.services') }}" class="btn btn-dark mt-auto">Открыть</a>
             </div>
         </div>
-        <div class="col-md-4 mb-3">
-            <div class="card shadow-sm border-0">
-                <div class="card-body text-center">
-                    <h5>Отзывы</h5>
-                    <p class="text-muted small">Модерация отзывов</p>
-                    <a href="{{ route('admin.reviews') }}" class="btn btn-primary w-100">Открыть</a>
-                </div>
+        <div class="col-md-4">
+            <div class="card p-4 h-100 text-center">
+                <h4 class="fw-bold">Отзывы</h4>
+                <p class="text-muted">Модерация отзывов</p>
+                <a href="{{ route('admin.reviews') }}" class="btn btn-dark mt-auto">Открыть</a>
             </div>
         </div>
     </div>
+
 </div>
 @endsection

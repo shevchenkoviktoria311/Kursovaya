@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Booking;
-use App\Models\Service;      // ← ЭТОЙ СТРОКИ НЕ ХВАТАЕТ
+use App\Models\Service;     
 use App\Models\Status;
 use App\Models\User;
 use App\Models\Review;
 use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
 {
@@ -86,10 +87,29 @@ public function deleteReview(Review $review)
 }
 
     // Список услуг
-public function services()
+public function services(Request $request)
 {
-    $services = Service::with('category')->latest()->paginate(15);
+    $query = Service::with('category')->latest();
+
+    if ($request->filled('category_id')) {
+        $query->where('category_id', $request->category_id);
+    }
+
+    if ($request->filled('status')) {
+        if ($request->status === 'active') {
+            $query->where('is_active', true);
+        } elseif ($request->status === 'hidden') {
+            $query->where('is_active', false);
+        }
+    }
+
+    if ($request->filled('search')) {
+        $query->where('name', 'like', '%' . $request->search . '%');
+    }
+
+    $services = $query->paginate(15)->withQueryString();
     $categories = Category::all();
+
     return view('admin.services', compact('services', 'categories'));
 }
 
@@ -103,25 +123,23 @@ public function createService()
 // Сохранение новой услуги
 public function storeService(Request $request)
 {
-    $validate = $request->validate([
+    $validated = $request->validate([
         'name' => 'required|string|max:255',
         'category_id' => 'required|exists:categories,id',
         'description' => 'nullable|string',
         'price' => 'required|numeric|min:0',
         'duration' => 'required|integer|min:5|max:480',
         'image' => 'nullable|image|mimes:jpeg,png,webp|max:2048',
-        'is_active' => 'boolean',
     ]);
 
-    $data = $validate;
-    $data['is_active'] = $request->has('is_active');
+    $validated['is_active'] = $request->boolean('is_active');
 
     // Загрузка изображения
     if ($request->hasFile('image')) {
-        $data['image'] = $request->file('image')->store('services', 'public');
+        $validated['image'] = $request->file('image')->store('services', 'public');
     }
 
-    Service::create($data);
+    Service::create($validated);
 
     return redirect()->route('admin.services')->with('success', 'Услуга добавлена');
 }
@@ -136,28 +154,25 @@ public function editService(Service $service)
 // Обновление услуги
 public function updateService(Request $request, Service $service)
 {
-    $validate = $request->validate([
+    $validated = $request->validate([
         'name' => 'required|string|max:255',
         'category_id' => 'required|exists:categories,id',
         'description' => 'nullable|string',
         'price' => 'required|numeric|min:0',
         'duration' => 'required|integer|min:5|max:480',
         'image' => 'nullable|image|mimes:jpeg,png,webp|max:2048',
-        'is_active' => 'boolean',
     ]);
 
-    $data = $validate;
-    $data['is_active'] = $request->has('is_active');
+    $validated['is_active'] = $request->boolean('is_active');
 
     if ($request->hasFile('image')) {
-        // Удаляем старое изображение, если оно было
         if ($service->image) {
             Storage::disk('public')->delete($service->image);
         }
-        $data['image'] = $request->file('image')->store('services', 'public');
+        $validated['image'] = $request->file('image')->store('services', 'public');
     }
 
-    $service->update($data);
+    $service->update($validated);
 
     return redirect()->route('admin.services')->with('success', 'Услуга обновлена');
 }

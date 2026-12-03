@@ -10,7 +10,7 @@
                     <h2 class="text-center mb-4">Регистрация</h2>
                     <p class="text-center text-muted mb-4">Создайте аккаунт, чтобы оставлять отзывы</p>
 
-                    <form action="#" method="POST">
+                    <form action="{{ route('register.store') }}" method="POST">
                         @csrf
                         
                         <!-- Имя -->

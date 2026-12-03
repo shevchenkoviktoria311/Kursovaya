@@ -1,9 +1,63 @@
-@extends('layout/layout')
+@extends('layout.layout')
+
+@section('title', 'Управление заявками')
 
 @section('content')
-<div class="container py-5">
+
+<style>
+    .admin-bookings h1 {
+        color: #fff !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8) !important;
+        font-weight: 800 !important;
+    }
+    .admin-bookings .btn-back {
+        background-color: #fff !important;
+        color: var(--mint-dark) !important;
+        border: 2px solid var(--mint) !important;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .admin-bookings .btn-back:hover {
+        background-color: var(--mint) !important;
+        color: #fff !important;
+    }
+    .admin-bookings label,
+    .admin-bookings .form-label {
+        color: #fff !important;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7) !important;
+        font-weight: 600;
+    }
+    .admin-bookings .form-control,
+    .admin-bookings .form-select {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        color: #1F2937 !important;
+    }
+    .admin-bookings .btn-dark {
+        background-color: #fff !important;
+        color: var(--mint-dark) !important;
+        border: 2px solid var(--mint) !important;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .admin-bookings .btn-dark:hover {
+        background-color: var(--mint) !important;
+        color: #fff !important;
+    }
+    .admin-bookings .alert-success {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        border: 2px solid var(--mint) !important;
+        color: var(--mint-dark) !important;
+        font-weight: 600;
+    }
+    .admin-bookings .table {
+        background-color: rgba(255, 255, 255, 0.92) !important;
+        border-radius: 12px;
+    }
+</style>
+
+<div class="container py-5 admin-bookings">
     @include('partials.back')
-    <h1 class="mb-4">Управление заявками</h1>
+    <h1 class="fw-bold mb-4">Управление заявками</h1>
 
     <!-- Блок фильтров -->
     <div class="card shadow-sm border-0 mb-4">
