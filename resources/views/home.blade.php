@@ -91,11 +91,7 @@
                 <p class="mb-2">Мы находимся в центре Рубцовска</p>
                 <p class="mb-2">Удобный подъезд и парковка</p>
                 <p class="mb-2">Остановка общественного транспорта рядом</p>
-                <a href="https://yandex.ru/maps/?text=Рубцовск+ул+Ленина+1" 
-                   target="_blank" 
-                   class="btn btn-outline-info btn-sm mt-2">
-                    Открыть на карте
-                </a>
+                
             </div>
         </div>
     </div>
@@ -116,7 +112,7 @@
     <div class="row g-4">
         @foreach($reviews as $review)
             <div class="col-md-4">
-                <div class="card p-4 h-100">
+                <div class="card p-4 h-100 review-card">
                     <div class="mb-2">
                         @for($i = 1; $i <= 5; $i++)
                             <span class="text-warning">{{ $i <= $review->rating ? '★' : '☆' }}</span>
@@ -136,8 +132,6 @@
 </div>
 @endif
 
-<!-- CTA-блок -->
-<!-- CTA-блок -->
 <!-- CTA-блок -->
 <div class="container py-5">
     <div class="card cta-light text-center p-5" style="background: linear-gradient(135deg, rgba(20, 184, 166, 0.15), rgba(109, 40, 217, 0.15));">

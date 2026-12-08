@@ -495,3 +495,132 @@ img.avatar-circle {
     text-shadow: none !important;
     font-size: 1.1rem;
 }
+
+/* ===== АЛЕРТЫ (сообщения об успехе/ошибке) — непрозрачные, текст читается ===== */
+.alert {
+    font-size: 1rem !important;
+    border-radius: 10px !important;
+    padding: 16px 20px !important;
+    margin-bottom: 20px !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.alert ul {
+    margin-bottom: 0 !important;
+}
+
+.alert li {
+    margin-bottom: 0.25rem !important;
+}
+
+/* Сообщение об успехе — зелёный фон, белый текст */
+.alert-success {
+    background-color: #10b981 !important;
+    border: 1px solid #059669 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4) !important;
+}
+
+/* Сообщение об ошибке — красный фон, белый текст */
+.alert-danger {
+    background-color: #ef4444 !important;
+    border: 1px solid #dc2626 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Перебиваем правило .container p, чтобы текст в алерте был белый */
+.alert p,
+.alert li,
+.alert strong,
+.alert span,
+.alert div {
+    color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ===== НАВИГАЦИОННОЕ МЕНЮ — яркий читаемый текст ===== */
+.custom-nav {
+    background-color: rgba(15, 118, 110, 0.85) !important; /* более плотный бирюзовый фон */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.custom-nav .nav-link {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 1.05rem !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+    letter-spacing: 0.3px;
+    transition: all 0.25s ease;
+    padding: 8px 14px !important;
+    border-radius: 6px;
+}
+
+.custom-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Активный пункт меню (если используется) */
+.custom-nav .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+
+/* ===== ЛОГО-ССЫЛКА В ШАПКЕ ===== */
+.logo-link {
+    text-decoration: none !important;
+    color: inherit !important;
+    transition: opacity 0.25s ease;
+}
+
+.logo-link:hover {
+    opacity: 0.8;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+.logo-link h1 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+    margin: 0 !important;
+}
+
+/* ===== КАРТОЧКИ ОТЗЫВОВ ===== */
+.review-card {
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+.review-card p,
+.review-card .fst-italic {
+    color: #1F2937 !important;
+    text-shadow: none !important;
+}
+
+.review-card strong {
+    color: #111827 !important;
+    text-shadow: none !important;
+    font-weight: 700 !important;
+}
+
+.review-card small,
+.review-card .text-muted {
+    color: #6b7280 !important;
+    text-shadow: none !important;
+}
+
+.review-card .text-warning {
+    color: #facc15 !important;
+    text-shadow: none !important;
+    font-size: 1.1rem;
+}

@@ -38,6 +38,10 @@
                     <div class="alert alert-success py-2 small">{{ session('success') }}</div>
                 @endif
 
+                @if(session('error'))
+                    <div class="alert alert-danger py-2 small">{{ session('error') }}</div>
+                @endif
+
                 <!-- Загрузка аватара -->
                 <form action="{{ route('profile.avatar') }}" method="POST" enctype="multipart/form-data" class="mb-2">
                     @csrf
@@ -97,6 +101,44 @@
                                 </p>
                                 @if($booking->comment)
                                     <p class="small text-muted mb-0">Комментарий: {{ $booking->comment }}</p>
+                                @endif
+
+                                {{-- ===== ФОРМА ОТЗЫВА (только для выполненных заявок) ===== --}}
+                                @if($booking->status->name === 'Выполнена')
+                                    @php
+                                        $hasReview = \App\Models\Review::where('user_id', auth()->id())
+                                            ->where('booking_id', $booking->id)
+                                            ->exists();
+                                    @endphp
+
+                                    @if(!$hasReview)
+                                        <form action="{{ route('reviews.store') }}" method="POST" class="mt-3 pt-3 border-top">
+                                            @csrf
+                                            <input type="hidden" name="booking_id" value="{{ $booking->id }}">
+
+                                            <h6 class="mb-2">Оставить отзыв об услуге:</h6>
+
+                                            <div class="mb-2">
+                                                <label class="form-label small">Оценка</label>
+                                                <select name="rating" class="form-select form-select-sm" required>
+                                                    <option value="5">★★★★★ — Отлично</option>
+                                                    <option value="4">★★★★☆ — Хорошо</option>
+                                                    <option value="3">★★★☆☆ — Нормально</option>
+                                                    <option value="2">★★☆☆☆ — Плохо</option>
+                                                    <option value="1">★☆☆☆☆ — Ужасно</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="mb-2">
+                                                <label class="form-label small">Текст отзыва</label>
+                                                <textarea name="text" class="form-control form-control-sm" rows="2" required></textarea>
+                                            </div>
+
+                                            <button type="submit" class="btn btn-dark btn-sm">Отправить отзыв</button>
+                                        </form>
+                                    @else
+                                        <p class="text-success small mt-2 mb-0">✓ Вы уже оставили отзыв</p>
+                                    @endif
                                 @endif
                             </div>
                         </div>

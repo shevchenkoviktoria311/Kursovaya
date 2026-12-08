@@ -12,7 +12,9 @@
         <header class="custom-header">
             <div class="container d-flex justify-content-between align-items-center py-3">
                 
-                <h1 class="m-0 fs-2 fw-bold">AutoSpa</h1>
+                <a href="{{ route('home') }}" class="logo-link">
+                    <h1 class="m-0 fs-2 fw-bold">AutoSpa</h1>
+                </a>
                 
                 <div class="d-flex align-items-center gap-4">
                     
@@ -32,7 +34,7 @@
                         </form>
                     @else
                         <a href="{{ route('login') }}" class="btn btn-outline-light me-2">Войти</a>
-                        <a href="{{ route('register') }}" class="btn btn-light">Регистрация</a>
+                        
                     @endauth
                     
                 </div>

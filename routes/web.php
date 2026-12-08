@@ -21,6 +21,8 @@ Route::get('/contacts', function () { return view('contacts'); })->name('contact
 Route::get('/about', function () { return view('about'); })->name('about');
 
 
+// ==================== АВТОРИЗАЦИЯ ====================
+
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.store');
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -28,9 +30,13 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 
+// ==================== ЗАЯВКИ ====================
+
 Route::get('/booking', [BookingController::class, 'create'])->name('booking');
 Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
 
+
+// ==================== ПРОФИЛЬ КЛИЕНТА ====================
 
 Route::get('/profile', function () {
     if (auth()->user()->role === 'admin') {
@@ -43,6 +49,12 @@ Route::get('/profile', function () {
 
 Route::post('/profile/avatar', [AuthController::class, 'updateAvatar'])->middleware('auth')->name('profile.avatar');
 Route::delete('/profile/avatar', [AuthController::class, 'deleteAvatar'])->middleware('auth')->name('profile.avatar.delete');
+
+// НОВЫЙ МАРШРУТ — создание отзыва
+Route::post('/reviews', [AuthController::class, 'storeReview'])->middleware('auth')->name('reviews.store');
+
+
+// ==================== АДМИН-ПАНЕЛЬ ====================
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
 

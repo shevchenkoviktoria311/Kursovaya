@@ -2,25 +2,24 @@
 
 namespace Database\Seeders;
 
-use App\Models\Category;
 use Illuminate\Database\Seeder;
+use App\Models\Category;
 
 class CategorySeeder extends Seeder
 {
     public function run(): void
     {
         $categories = [
-            ['name' => 'Мойка',                 'slug' => 'myjka'],
-            ['name' => 'Химчистка',             'slug' => 'himchistka'],
-            ['name' => 'Полировка',             'slug' => 'polirovka'],
-            ['name' => 'Дополнительные услуги', 'slug' => 'dopolnitelnye'],
+            'Мойка',
+            'Химчистка',
+            'Полировка',
+            'Дополнительные услуги',
+            'Защита',
         ];
 
-        foreach ($categories as $cat) {
-            Category::updateOrCreate(
-                ['slug' => $cat['slug']],
-                $cat
-            );
+        foreach ($categories as $name) {
+            // firstOrCreate — если такая категория уже есть, НЕ создаёт дубликат
+            Category::firstOrCreate(['name' => $name]);
         }
     }
 }

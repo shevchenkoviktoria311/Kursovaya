@@ -13,4 +13,4 @@
     $target = $to ?? $target;
 @endphp
 
-<a href="{{ route($target) }}" class="btn-back">← Назад</a>
+<a href="{{ route($target) }}" class="btn-back">Назад</a>

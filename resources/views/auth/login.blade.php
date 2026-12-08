@@ -38,11 +38,7 @@
 
                 </div>
 
-                <div class="mb-3">
-    <label for="password" class="form-label">Пароль</label>
-    <input type="password" class="form-control" id="password" name="password" placeholder="Введите пароль" required>
-    @error('password')<div class="text-danger small">{{ $message }}</div>@enderror
-</div>
+         
 
             </div>
         </div>

@@ -10,58 +10,59 @@ use Illuminate\Support\Facades\Auth;
 
 class BookingController extends Controller
 {
-    // Показ формы заявки
     public function create(Request $request)
-{
-    $services = Service::where('is_active', true)->get();
-    $selectedServiceId = $request->query('service_id');
-    return view('booking', compact('services', 'selectedServiceId'));
-}
+    {
+        $services = Service::where('is_active', true)->get();
+        $selectedServiceId = $request->query('service_id');
+        return view('booking', compact('services', 'selectedServiceId'));
+    }
 
-    // Обработка отправки формы (гость или клиент)
     public function store(Request $request)
-{
-    $validate = $request->validate([
-        'client_name' => 'required|string|max:100',
-        'client_phone' => 'required|string|max:20',
-        'client_email' => 'nullable|email',
-        'service_id' => 'required|array|min:1',
-        'service_id.*' => 'exists:services,id',
-        'booking_date' => 'required|date|after_or_equal:today',
-        'booking_time' => 'required',
-        'comment' => 'nullable|string|max:500',
-    ]);
+    {
+        $validate = $request->validate([
+            'client_name' => 'required|string|max:100',
+            'client_phone' => 'required|string|max:20',
+            'client_email' => 'nullable|email',
+            'service_id' => 'required|array|min:1',
+            'service_id.*' => 'exists:services,id',
+            'booking_date' => 'required|date|after_or_equal:today',
+            'booking_time' => 'required',
+            'comment' => 'nullable|string|max:500',
+        ]);
 
-    $newStatus = Status::where('name', 'Новая')->first();
+        $newStatus = Status::where('name', 'Новая')->first();
 
-    $booking = Booking::create([
-        'user_id' => Auth::id(),
-        'client_name' => $validate['client_name'],
-        'client_phone' => $validate['client_phone'],
-        'client_email' => $validate['client_email'] ?? null,
-        'booking_date' => $validate['booking_date'],
-        'booking_time' => $validate['booking_time'],
-        'comment' => $validate['comment'] ?? null,
-        'status_id' => $newStatus->id,
-    ]);
+        // Считаем итоговую стоимость и время
+        $selectedServices = Service::whereIn('id', $validate['service_id'])->get();
+        $totalPrice = $selectedServices->sum('price');
+        $totalDuration = $selectedServices->sum('duration');
 
-    // Привязываем выбранные услуги к заявке
-    $booking->service()->attach($validate['service_id']);
+        $booking = Booking::create([
+            'user_id' => Auth::id(),
+            'client_name' => $validate['client_name'],
+            'client_phone' => $validate['client_phone'],
+            'client_email' => $validate['client_email'] ?? null,
+            'booking_date' => $validate['booking_date'],
+            'booking_time' => $validate['booking_time'],
+            'comment' => $validate['comment'] ?? null,
+            'status_id' => $newStatus->id,
+            'total_price' => $totalPrice,
+            'total_duration' => $totalDuration,
+        ]);
 
-    return back()->with('success', 'Заявка отправлена. Мы свяжемся с вами для подтверждения.');
-}
+        $booking->service()->attach($validate['service_id']);
 
-    // Список заявок в админке
+        return back()->with('success', 'Заявка отправлена. Мы свяжемся с вами для подтверждения.');
+    }
+
     public function index(Request $request)
     {
         $query = Booking::with(['service', 'status', 'user']);
 
-        // Фильтр по статусу
         if ($request->filled('status_id')) {
             $query->where('status_id', $request->status_id);
         }
 
-        // Поиск по имени или телефону
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
@@ -76,7 +77,6 @@ class BookingController extends Controller
         return view('admin.bookings', compact('bookings', 'statuses'));
     }
 
-    // Изменение статуса заявки
     public function updateStatus(Request $request, Booking $booking)
     {
         $validate = $request->validate([
@@ -88,7 +88,6 @@ class BookingController extends Controller
         return back()->with('success', 'Статус обновлён');
     }
 
-    // Удаление заявки
     public function destroy(Booking $booking)
     {
         $booking->delete();

@@ -9,8 +9,9 @@ class Review extends Model
     protected $fillable = [
         'user_id',
         'service_id',
-        'text',
+        'booking_id',
         'rating',
+        'text',
         'is_approved',
     ];
 
@@ -27,5 +28,10 @@ class Review extends Model
     public function service()
     {
         return $this->belongsTo(Service::class);
+    }
+
+    public function booking()
+    {
+        return $this->belongsTo(Booking::class);
     }
 }

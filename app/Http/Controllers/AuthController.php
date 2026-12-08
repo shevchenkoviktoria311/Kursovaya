@@ -102,4 +102,49 @@ class AuthController extends Controller
 
         return back()->with('success', 'Аватар удалён');
     }
+
+    // ===== НОВЫЙ МЕТОД: Сохранение отзыва =====
+    public function storeReview(Request $request)
+    {
+        $request->validate([
+            'booking_id' => 'required|exists:bookings,id',
+            'rating' => 'required|integer|min:1|max:5',
+            'text' => 'required|string|max:500',
+        ]);
+
+        $booking = Booking::with(['service', 'status'])->findOrFail($request->booking_id);
+
+        // Проверяем, что заявка принадлежит текущему пользователю
+        if ($booking->user_id !== auth()->id()) {
+            return back()->with('error', 'Вы не можете оставить отзыв на чужую заявку');
+        }
+
+        // Проверяем, что заявка выполнена
+        if ($booking->status->name !== 'Выполнена') {
+            return back()->with('error', 'Отзыв можно оставить только на выполненную заявку');
+        }
+
+        // Проверяем, что отзыв ещё не оставлен
+        $exists = Review::where('user_id', auth()->id())
+            ->where('booking_id', $booking->id)
+            ->exists();
+
+        if ($exists) {
+            return back()->with('error', 'Вы уже оставили отзыв на эту заявку');
+        }
+
+        // Берём первую услугу из заявки
+        $serviceId = $booking->service->first()?->id;
+
+        Review::create([
+            'user_id' => auth()->id(),
+            'service_id' => $serviceId,
+            'booking_id' => $booking->id,
+            'rating' => $request->rating,
+            'text' => $request->text,
+            'is_approved' => false,
+        ]);
+
+        return back()->with('success', 'Отзыв отправлен на модерацию');
+    }
 }
